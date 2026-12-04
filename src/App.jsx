@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabaseClient'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -6,10 +7,41 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [statusKoneksi, setStatusKoneksi] = useState('Menguji koneksi Supabase...')
+
+  useEffect(() => {
+    async function cekKoneksiSupabase() {
+      const { data, error } = await supabase
+        .from('kategori')
+        .select('id, nama_kategori')
+
+      if (error) {
+        setStatusKoneksi(`Gagal terhubung: ${error.message}`)
+        return
+      }
+
+      setStatusKoneksi(
+        `Terhubung ke Supabase! Jumlah kategori terbaca: ${data.length}`
+      )
+    }
+
+    cekKoneksiSupabase()
+  }, [])
 
   return (
     <>
       <section id="center">
+        <p
+          style={{
+            padding: '8px 14px',
+            borderRadius: '8px',
+            backgroundColor: '#eef6ff',
+            color: '#1e3a8a',
+            fontWeight: 500,
+          }}
+        >
+          {statusKoneksi}
+        </p>
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
