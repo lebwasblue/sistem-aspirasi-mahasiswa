@@ -78,17 +78,15 @@ Target yang direncanakan untuk diselesaikan pada minggu ini:
 
 ### D. Rencana Target Sprint Minggu Berikutnya
 
-1.  Membuat halaman dashboard mahasiswa.
-    
-2.  Membuat komponen navigasi aplikasi mahasiswa.
-    
-3.  Membuat formulir pengajuan aspirasi.
-    
-4.  Mengimplementasikan pilihan kategori aspirasi.
-    
-5.  Menghubungkan formulir dengan tabel aspirasi pada Supabase.
-    
-6.  Menguji proses pengiriman dan penyimpanan aspirasi ke database.
+1.   Membersihkan file, kode CSS, serta aset gambar/ikon bawaan template Vite yang tidak diperlukan.
+
+2.   Menyusun struktur folder aplikasi (`components`, `pages/mahasiswa`, `pages/admin`) agar kode lebih terorganisasi dan mudah dikembangkan.
+
+3.   Membuat layout utama website **PolinusVoice**  menggunakan navbar atas responsif dengan tema gradasi biru dan putih.
+
+4.   Membuat halaman tampilan awal Dashboard Mahasiswa dan Dashboard Admin secara terpisah.
+
+5.   Memastikan aplikasi dapat dijalankan dan di-build dengan struktur serta tampilan baru tanpa mengalami error.
 
   
 
