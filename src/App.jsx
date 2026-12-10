@@ -1,153 +1,62 @@
-import { useEffect, useState } from 'react'
-import { supabase } from './lib/supabaseClient'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState } from 'react'
+import Navbar from './components/Navbar'
+import DashboardMahasiswa from './pages/mahasiswa/DashboardMahasiswa'
+import DashboardAdmin from './pages/admin/DashboardAdmin'
 import './App.css'
 
+const JUDUL_HALAMAN = {
+  ajukan: 'Form Pengajuan Aspirasi',
+  riwayat: 'Riwayat Aspirasi',
+  detail: 'Detail & Progres Aspirasi',
+  profil: 'Profil Mahasiswa',
+}
+
 function App() {
-  const [count, setCount] = useState(0)
-  const [statusKoneksi, setStatusKoneksi] = useState('Menguji koneksi Supabase...')
+  const [peranAktif, setPeranAktif] = useState('mahasiswa')
+  const [halamanAktif, setHalamanAktif] = useState('dashboard')
 
-  useEffect(() => {
-    async function cekKoneksiSupabase() {
-      const { data, error } = await supabase
-        .from('kategori')
-        .select('id, nama_kategori')
+  function handleGantiPeran() {
+    if (peranAktif === 'mahasiswa') {
+      setPeranAktif('admin')
+      setHalamanAktif('admin-dashboard')
+    } else {
+      setPeranAktif('mahasiswa')
+      setHalamanAktif('dashboard')
+    }
+  }
 
-      if (error) {
-        setStatusKoneksi(`Gagal terhubung: ${error.message}`)
-        return
-      }
-
-      setStatusKoneksi(
-        `Terhubung ke Supabase! Jumlah kategori terbaca: ${data.length}`
-      )
+  function renderHalaman() {
+    if (halamanAktif === 'dashboard') {
+      return <DashboardMahasiswa onPindahHalaman={setHalamanAktif} />
     }
 
-    cekKoneksiSupabase()
-  }, [])
+    if (halamanAktif === 'admin-dashboard') {
+      return <DashboardAdmin />
+    }
+
+    return (
+      <section className="kartu-utama">
+        <p className="label-bagian">Tahap 3 — Kerangka Halaman</p>
+        <h1>{JUDUL_HALAMAN[halamanAktif]}</h1>
+        <p className="teks-desk">
+          Halaman <strong>{JUDUL_HALAMAN[halamanAktif]}</strong> akan dibangun pada
+          tahap berikutnya bersama integrasi Supabase.
+        </p>
+      </section>
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <p
-          style={{
-            padding: '8px 14px',
-            borderRadius: '8px',
-            backgroundColor: '#eef6ff',
-            color: '#1e3a8a',
-            fontWeight: 500,
-          }}
-        >
-          {statusKoneksi}
-        </p>
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="aplikasi">
+      <Navbar
+        peranAktif={peranAktif}
+        halamanAktif={halamanAktif}
+        onPilihHalaman={setHalamanAktif}
+        onGantiPeran={handleGantiPeran}
+      />
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="kontainer-utama">{renderHalaman()}</main>
+    </div>
   )
 }
 
